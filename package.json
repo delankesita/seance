@@ -1,0 +1,1 @@
+{"description":"Séance — summon your codebase's ghosts. A spooky git-archaeology app built with Kiro for Kiroween 2026 (Costume Contest).","engines":{"node":">=18"},"license":"MIT","name":"seance","scripts":{"check:dossier":"node scripts/check-dossier.mjs","start":"node src/server.mjs"},"type":"module","version":"0.1.0"}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Séance — Summon Your Codebase's Ghosts</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0b0714; color: #e8e0f0; font-family: Georgia, serif; min-height: 100vh; }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 20px; text-align: center; }
+  h1 { font-size: 2.4rem; margin: 0 0 8px; letter-spacing: 0.04em; }
+  .candle { font-size: 2rem; }
+  p.sub { color: #a99bc0; margin: 0 0 32px; }
+  form { display: flex; gap: 8px; }
+  input { flex: 1; padding: 12px; border-radius: 8px; border: 1px solid #4a3a63; background: #17102a; color: #fff; font-size: 1rem; }
+  button { padding: 12px 20px; border-radius: 8px; border: 0; background: #7c5cbf; color: #fff; font-size: 1rem; cursor: pointer; }
+  button:hover { background: #9370d8; }
+  #status { margin-top: 24px; color: #a99bc0; min-height: 1.5em; }
+  .ghost { text-align: left; border: 1px solid #4a3a63; border-radius: 12px; padding: 16px; margin-top: 12px; background: #150e26; }
+</style>
+</head>
+<body>
+<main>
+  <div class="candle">🕯️</div>
+  <h1>Séance</h1>
+  <p class="sub">Summon your codebase's ghosts. Paste a public GitHub repo — the dead code will speak.</p>
+  <form id="summon-form">
+    <input id="repo-url" type="url" placeholder="https://github.com/owner/repo" required />
+    <button type="submit">Summon</button>
+  </form>
+  <div id="status"></div>
+  <div id="ghosts"></div>
+</main>
+<script>
+  const form = document.getElementById('summon-form');
+  const status = document.getElementById('status');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const repoUrl = document.getElementById('repo-url').value.trim();
+    status.textContent = 'Lighting the candles… the archaeology engine arrives in Milestone 2.';
+    try {
+      const res = await fetch('/api/seance', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ repoUrl }),
+      });
+      const data = await res.json();
+      status.textContent = data.note || JSON.stringify(data);
+    } catch (err) {
+      status.textContent = 'The spirits are unreachable: ' + err.message;
+    }
+  });
+</script>
+</body>
+</html>
